@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- Encodage des caractères -->
+  <meta charset="UTF-8">
+
+  <!-- Description pour Google -->
+  <meta name="description" content="Page de présentation personnelle">
+
+  <!-- Responsive (mobile) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre de la page -->
+  <title>Mon profil</title>
+
+  <!-- Import des polices Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Icônes Font Awesome -->
+  <script src="https://kit.fontawesome.com/6acab00b83.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- CONTAINER PRINCIPAL -->
+  <div class="container">
+
+    <!-- CARTE PROFIL -->
+    <div class="card-white">
+
+      <!-- Sélecteur de langue -->
+      <div class="card-header">
+        <div class="language-dropdown">
+          <span class="language-icon">🌍</span>
+
+          <!-- Menu déroulant langues -->
+          <div class="dropdown-content">
+            <a href="index.html">🇫🇷 Français</a>
+            <a href="index-en.html">🇬🇧 English</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenu centré -->
+      <div class="text-center">
+        <img src="images/photo-profil.jpg" id="img-profile" alt="Photo de profil">
+
+        <h1>Bonjour, moi c’est Kylian DREUX 👋</h1>
+        <h2>Étudiant / Développeur débutant</h2>
+
+        <!-- Description -->
+        <p>
+          J’apprends le HTML et le CSS pour créer mes premiers sites web.
+          J’aime le design, la technologie et construire des pages propres et lisibles.
+        </p>
+
+        <!-- Bouton -->
+        <a href="#" class="btn-blue">Découvrir mon profil</a>
+      </div>
+    </div>
+
+    <!-- CARTE À PROPOS -->
+    <div class="card-white text-center">
+      <h2>À propos de moi</h2>
+      <p>
+        Je suis en train d’apprendre à créer un site responsive avec une belle mise en page,
+        des couleurs harmonieuses et des composants réutilisables.
+      </p>
+    </div>
+
+    <!-- CARTE HOBBIES -->
+    <div class="card-white text-center">
+      <h2>Mes hobbies</h2>
+      <p>Musique, sport, cinéma, développement web, jeux vidéo…</p>
+    </div>
+
+    <!-- CARROUSEL -->
+    <div class="card-white text-center">
+      <h2>Mes photos 📸</h2>
+
+      <div class="carousel">
+
+        <!-- Bouton précédent -->
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+
+        <!-- Images -->
+        <div class="carousel-track">
+          <img src="images/image1.jpg" class="carousel-image active" alt="Photo 1">
+          <img src="images/image2.jpg" class="carousel-image" alt="Photo 2">
+          <img src="images/image3.jpg" class="carousel-image" alt="Photo 3">
+        </div>
+
+        <!-- Bouton suivant -->
+        <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+
+      </div>
+    </div>
+
+    <!-- RÉSEAUX SOCIAUX -->
+    <div class="card-white text-center">
+      <h2>Suis-moi</h2>
+
+      <ul class="list-inline">
+        <li><a href="https://www.instagram.com/kylian_dreux/"><i class="fa-brands fa-instagram fa-2xl"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/kylian-dreux-b50b16380/"><i class="fa-brands fa-linkedin fa-2xl"></i></a></li>
+        <li><a href="https://github.com/KykyDeBoulogneAvecSonPereVenantDeBondy"><i class="fa-brands fa-github fa-2xl"></i></a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- SCRIPT CARROUSEL -->
+  <!-- SOURCE: https://www.w3schools.com/howto/howto_js_slideshow.asp -->
+  <!-- ===================== -->
+  <script>
+
+    // index de l'image actuelle
+    let currentSlide = 0;
+
+    // sélection de toutes les images
+    const slides = document.querySelectorAll(".carousel-image");
+
+    // fonction pour afficher une image
+    function showSlide(index) {
+
+      // enlève la classe active de toutes les images
+      slides.forEach((slide) => {
+        slide.classList.remove("active");
+      });
+
+      // boucle infinie
+      if (index >= slides.length) {
+        currentSlide = 0;
+      } else if (index < 0) {
+        currentSlide = slides.length - 1;
+      } else {
+        currentSlide = index;
+      }
+
+      // affiche l'image actuelle
+      slides[currentSlide].classList.add("active");
+    }
+
+    // bouton gauche/droite
+    function moveSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    // changement automatique toutes les 3 secondes
+    setInterval(() => {
+      moveSlide(1);
+    }, 3000);
+
+  </script>
+
+</body>
+</html>

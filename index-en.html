@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Personal profile page">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://kit.fontawesome.com/6acab00b83.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="card-white">
+      <div class="card-header">
+        <div class="language-dropdown">
+          <span class="language-icon">🌍</span>
+          <div class="dropdown-content">
+            <a href="index.html">🇫🇷 Français</a>
+            <a href="index-en.html">🇬🇧 English</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <img src="images/photo-profil.jpg" id="img-profile" alt="Profile picture">
+        <h1>Hello, I’m Kylian DREUX 👋</h1>
+        <h2>Student / Beginner developer</h2>
+        <p>
+          I am learning HTML and CSS to build my first websites.
+          I enjoy design, technology, and creating clean and readable pages.
+        </p>
+        <a href="#" class="btn-blue">Discover my profile</a>
+      </div>
+    </div>
+
+    <div class="card-white text-center">
+      <h2>About me</h2>
+      <p>
+        I am currently learning how to create a responsive website with a clean layout,
+        harmonious colors, and reusable components.
+      </p>
+    </div>
+
+    <div class="card-white text-center">
+      <h2>My hobbies</h2>
+      <p>Music, sports, cinema, web development, video games…</p>
+    </div>
+
+    <div class="card-white text-center">
+      <h2>My photos 📸</h2>
+
+      <div class="carousel">
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+
+        <div class="carousel-track">
+          <img src="images/image1.jpg" class="carousel-image active" alt="Photo 1">
+          <img src="images/image2.jpg" class="carousel-image" alt="Photo 2">
+          <img src="images/image3.jpg" class="carousel-image" alt="Photo 3">
+        </div>
+
+        <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+      </div>
+    </div>
+
+    <div class="card-white text-center">
+      <h2>Follow me</h2>
+      <ul class="list-inline">
+        <li><a href="https://www.instagram.com/kylian_dreux/"><i class="fa-brands fa-instagram fa-2xl"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/kylian-dreux-b50b16380/"><i class="fa-brands fa-linkedin fa-2xl"></i></a></li>
+        <li><a href="https://github.com/KykyDeBoulogneAvecSonPereVenantDeBondy"><i class="fa-brands fa-github fa-2xl"></i></a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".carousel-image");
+
+    function showSlide(index) {
+      slides.forEach((slide) => {
+        slide.classList.remove("active");
+      });
+
+      if (index >= slides.length) {
+        currentSlide = 0;
+      } else if (index < 0) {
+        currentSlide = slides.length - 1;
+      } else {
+        currentSlide = index;
+      }
+
+      slides[currentSlide].classList.add("active");
+    }
+
+    function moveSlide(direction) {
+      showSlide(currentSlide + direction);
+    }
+
+    setInterval(() => {
+      moveSlide(1);
+    }, 3000);
+  </script>
+
+</body>
+</html>
